@@ -1,0 +1,19 @@
+Unity Lifecycle
+
+(Scene loads or object created)
+   ↓
+[Awake()]       ← setup self (always runs, even if disabled)
+   ↓
+[OnEnable()]    ← runs if object is enabled (eg. registering event listeners)
+   ↓
+(Start of first frame)
+[Start()]       ← setup using other objects (eg. setup logic depending on other objects)
+   ↓
+(Each frame)
+[Update()] (eg. input handling, checking conditions, frame-by-frame logic) → [LateUpdate()] (eg. camera follow, things that happen after movement)
+   ↓
+(Physics system in parallel)
+[FixedUpdate()] + collision/trigger events (Physics such as OnTriggerEnter2D)
+   ↓
+(Object disabled/destroyed)
+[OnDisable()] (eg. unregistering events) → [OnDestroy()] (eg. cleanup, saving data, releasing references)
